@@ -1,0 +1,55 @@
+Board,Subsystem,Item,MPN,Package,Qty,Est_USD,Subtotal_USD,Link,Notes
+Mainframe,MCU,ESP32-S3-WROOM-1-N16R8 module,ESP32-S3-WROOM-1-N16R8,SMD-41,1,4.90,4.90,[VERIFY_LIVE_URL: ESP32-S3-WROOM-1-N16R8 LCSC],3.3V VDD_SPI; leave IO35-37 NC
+Mainframe,Power,1S LiPo 2000mAh >=2C w/ JST-PH,LP-103450-2000,Pouch,1,6.50,6.50,[VERIFY_LIVE_URL: 3.7V 2000mAh 2C LiPo JST-PH],BAT+ only; verify polarity + PCM
+Mainframe,Power,JST-PH 2-Pin SMD Battery Header,S2B-PH-SM4-TB,SMD,1,0.15,0.15,[VERIFY_LIVE_URL: S2B-PH-SM4-TB JST-PH LCSC],Verify +/- matches LiPo plug!
+Mainframe,Power,SPDT Slide Switch (SYS_EN Power),SS-12D00G3,TH/SMD,1,0.15,0.15,[VERIFY_LIVE_URL: SPDT slide switch SMD LCSC],Switches reg EN (not 2.7A BAT+)
+Mainframe,Controls,Tactile Switch (RESET + BOOT),TS-1187A-B-A-B,SMD,2,0.08,0.16,[VERIFY_LIVE_URL: TS-1187A tactile switch LCSC],EN + IO0 active-low to GND
+Mainframe,Power,LiPo Charger w/ Load-Sharing DPPM,BQ24074RGTR,VQFN-16 (3x3),1,2.10,2.10,[VERIFY_LIVE_URL: BQ24074RGTR LCSC],OUT=VSYS; EN2=1/EN1=0 for ILIM
+Mainframe,Power,1S Fuel Gauge (I2C 0x36),MAX17048G+T10,TDFN-8 (2x2),1,1.85,1.85,[VERIFY_LIVE_URL: MAX17048G+T10 TDFN-8 LCSC],BAT+ sense; use TDFN-8 (not WLP)
+Mainframe,Power,3.3V 2A Buck-Boost Converter,TPS63070RNMR,VQFN-HR-15,1,2.80,2.80,[VERIFY_LIVE_URL: TPS63070RNMR LCSC],VIN=VSYS; 1.5uH inductor Isat>=3.6A
+Mainframe,Power,5V Synchronous Boost Converter,TPS61023DRLR,SOT-563-6,1,1.15,1.15,[VERIFY_LIVE_URL: TPS61023DRLR LCSC],VIN=VSYS; 1uH inductor; VOUT=5.0V
+Mainframe,Power,Load Switch (3V3_SW & 5V_SW),TPS22918DBVR,SOT-23-6,2,0.55,1.10,[VERIFY_LIVE_URL: TPS22918DBVR LCSC],CT=1000pF >=25V (tr ~1.9ms)
+Mainframe,Power,USB-C 16-pin Receptacle,TYPE-C-31-M-12,SMD,1,0.30,0.30,[VERIFY_LIVE_URL: TYPE-C-31-M-12 LCSC],Separate 5.1k CC1/CC2 to GND
+Mainframe,Power,USB-C ESD Array,USBLC6-2SC6,SOT-23-6,1,0.18,0.18,[VERIFY_LIVE_URL: USBLC6-2SC6 LCSC],Place <=5mm from USB-C D+/D-
+Mainframe,Power,Inductors (1.5uH + 1.0uH >=3.5A),SWPA4020S1R5NT / 1R0NT,SMD-4020,2,0.25,0.50,[VERIFY_LIVE_URL: SWPA4020S1R5NT 1R0NT LCSC],Check Isat > sw current limit
+Mainframe,Bus,Quad 3-State Buffer (SPI Ioff Isolator),SN74LVC125APWR,TSSOP-14,1,0.18,0.18,[VERIFY_LIVE_URL: SN74LVC125APWR LCSC],VCC=3V3_SW; stops SPI back-power
+Mainframe,Bus,Dual N-MOSFET I2C Hot-Swap Gate,BSS138DW,SOT-363,1,0.08,0.08,[VERIFY_LIVE_URL: BSS138DW LCSC],Gates to 3V3_SW (blocks back-power)
+Mainframe,Bus,HW Interlock N-MOSFET,BSS138,SOT-23,1,0.05,0.05,[VERIFY_LIVE_URL: BSS138 SOT-23 LCSC],EN = CART_PWR_EN AND !CART_PRESENT#
+Mainframe,Controls,TMR Electromagnetic Joystick 3.3V,GuliKit/K-Silver TMR,TH-Module,2,3.50,7.00,[VERIFY_LIVE_URL: TMR joystick module 3.3V],Verify pinout + ~1.65V center
+Mainframe,Controls,Kailh Choc V1 Switch,CPG135001D01,PG1350,6,0.45,2.70,[VERIFY_LIVE_URL: Kailh Choc V1 CPG135001D01],13.8x13.8mm cutout @ 1.2mm plate
+Mainframe,Controls,Kailh Choc Hot-Swap Socket,CPG135001S30,SMD,6,0.15,0.90,[VERIFY_LIVE_URL: Kailh Choc hotswap socket CPG135001S30],Mirror footprint on back side
+Mainframe,Controls,Choc Low-Profile Keycaps (1U),MBK-1U,Choc-Stem,6,0.30,1.80,[VERIFY_LIVE_URL: MBK Choc 1U keycaps],18x17mm pitch
+Mainframe,Controls,Rear Paddle Tactile Switch,TL3315NF100Q,SMD,2,0.25,0.50,[VERIFY_LIVE_URL: TL3315NF100Q LCSC],Low-profile actuation
+Mainframe,Controls,Alps EC11 Rotary Encoder w/ SW,EC11E15244G1,TH,1,1.30,1.30,[VERIFY_LIVE_URL: Alps EC11E15244G1 LCSC],Verify D-shaft height + detents
+Mainframe,Controls,16-Bit I2C Expander (0x20),TCA9555PWR,TSSOP-24,1,0.55,0.55,[VERIFY_LIVE_URL: TCA9555PWR LCSC],A2:A0=GND; INT# open-drain 10k PU
+Mainframe,Display,2.4in/2.8in ST7789 SPI IPS LCD,GMT024-05 / ST7789V,FPC/Header,1,6.50,6.50,[VERIFY_LIVE_URL: 2.4 inch ST7789 SPI IPS LCD 240x320],3.3V logic; BL <=80mA
+Mainframe,Storage,MicroSD Push-Push Slot,TF-01A,SMD,1,0.40,0.40,[VERIFY_LIVE_URL: TF-01A MicroSD slot LCSC],10k PUs on CMD/D0 (1-bit SDMMC)
+Mainframe,Sensor,6-Axis IMU (I2C 0x68),BMI270,LGA-14 (2.5x3),1,2.20,2.20,[VERIFY_LIVE_URL: BMI270 LGA-14 LCSC],SDO=GND; verify mask dam
+Mainframe,Haptics,LRA Haptic Driver (I2C 0x5A),DRV2605LDGSR,VSSOP-10,1,1.95,1.95,[VERIFY_LIVE_URL: DRV2605LDGSR LCSC],VDD=VSYS; 1uF X7R on REG pin
+Mainframe,Haptics,10mm Coin LRA Actuator,VG1040003D,Coin-10mm,1,1.80,1.80,[VERIFY_LIVE_URL: VG1040003D 10mm LRA],Vrms <=2.0V in DRV2605L cal
+Mainframe,Audio,I2S Class-D Mono Amp (3W @ 5V),MAX98357AETE+T,TQFN-16 (3x3),1,1.65,1.65,[VERIFY_LIVE_URL: MAX98357AETE+T LCSC],1M PU on SD_MODE for (L+R)/2
+Mainframe,Audio,Mini Speaker 4-ohm 2W,2014-4R-2W,Lead,1,1.20,1.20,[VERIFY_LIVE_URL: 4ohm 2W mini speaker 2014],Add acoustic cavity vent
+Mainframe,IR,940nm IR LED + AO3400A + TSOP38238,TSAL6200+AO3400A+TSOP38238,Mix,1,1.10,1.10,[VERIFY_LIVE_URL: TSAL6200 AO3400A TSOP38238 LCSC],5V drive via 39R 0.5W (~95mA pulsed)
+Mainframe,IR,IR LED Series Resistor 39R 0.5W,RC1206JR-0739RL,SMD-1206,1,0.05,0.05,[VERIFY_LIVE_URL: 39 ohm 0.5W 1206 resistor LCSC],(5.0-1.35)/39 = 93.6mA pulsed (0.34W)
+Mainframe,RGB,Addressable RGB LED (Reverse Mount),SK6812MINI-E,SMD-3228,10,0.09,0.90,[VERIFY_LIVE_URL: SK6812 MINI-E LCSC],3.7-5.5V; verify DIN/DOUT polarity
+Mainframe,RGB,3.3V->5V Single Buffer Shifter,SN74AHCT1G125DBVR,SOT-23-5,1,0.12,0.12,[VERIFY_LIVE_URL: SN74AHCT1G125DBVR LCSC],VCC=5V; OE#=GND; VIH min=2.0V
+Mainframe,Expansion,Qwiic 4-Pin JST-SH 1mm,SM04B-SRSS-TB,SMD,1,0.22,0.22,[VERIFY_LIVE_URL: SM04B-SRSS-TB LCSC],Pin order: GND/3V3/SDA/SCL
+Mainframe,Expansion,20-Pin Keyed Shrouded Header (2x10),DC3-20P / 2.0mm Box,TH/SMD,1,0.35,0.35,[VERIFY_LIVE_URL: 2x10 2.0mm keyed box header LCSC],Match keying notch w/ carts
+Mainframe,Passives,0402/0603 R/C/33R/5.1k/BQ/FB/LED kit,Generic-Kit,0402/0603/0805,1,3.50,3.50,[VERIFY_LIVE_URL: 0402 0603 resistor capacitor kit LCSC],33R SPI; 1.05k/887/3.01k/46.4k BQ; 316k/750k FB; 1k+2x0603 LED; 22uF X7R; 100nF/LED
+Cart_A_RF,RF,Wio-SX1262 LoRa (IN865 865-868MHz),114993390,SMT-12,1,5.90,5.90,[VERIFY_LIVE_URL: Seeed Wio-SX1262 114993390],DIO2=RF sw; DIO3=TCXO 1.8V; 50R IPEX
+Cart_A_RF,RF,CC1101 Pre-Tuned 433MHz SPI Module,E07-M1101D,DIP/SMD-8,1,2.50,2.50,[VERIFY_LIVE_URL: Ebyte E07-M1101D 433MHz],Pre-tuned 433MHz (bare CC1101RGPR opt.)
+Cart_A_RF,RF,IPEX-to-SMA + 868/433 Antennas,UFL-SMA-KIT,Cable+Ant,2,2.20,4.40,[VERIFY_LIVE_URL: IPEX SMA 868MHz 433MHz antenna],Never TX +22dBm unloaded
+Cart_A_RF,ID,AT24C02 EEPROM + 20P Mate + R/C,AT24C02C-SSHM-T,SOIC-8,1,0.90,0.90,[VERIFY_LIVE_URL: AT24C02C-SSHM-T LCSC],I2C 0x50; WP=GND; CS_A/B 10k PU to 3V3_SW
+Cart_B_Bus,CAN,3.3V CAN (or TJA1051T/3 w/ 5V_SW),SN65HVD230DR,SOIC-8,1,0.75,0.75,[VERIFY_LIVE_URL: SN65HVD230DR LCSC],Or TJA1051T/3 (5V VCC + 3V3 VIO)
+Cart_B_Bus,CAN,CAN Bus TVS Diode,PESD1CAN,SOT-23,1,0.12,0.12,[VERIFY_LIVE_URL: PESD1CAN LCSC],Place at terminal pins
+Cart_B_Bus,CAN,Switchable 120R Termination Jumper,HDR-2P + 120R 0805,SMD/TH,1,0.20,0.20,[VERIFY_LIVE_URL: 120R 0805 resistor LCSC],0.25W+ resistor
+Cart_B_Bus,RS485,3.3V RS-485 Transceiver,MAX3485ESA+,SOIC-8,1,0.85,0.85,[VERIFY_LIVE_URL: MAX3485ESA+ LCSC],DE/RE#->AUX_IO
+Cart_B_Bus,Mux,Quad SPDT Bus Mux (CAN vs RS-485),TMUX1574PWR,TSSOP-16,1,0.65,0.65,[VERIFY_LIVE_URL: TMUX1574PWR LCSC],Stops CAN_RX vs RO contention
+Cart_B_Bus,Conn,4P Screw Term + AT24C02 + 20P Mate,KF301-4P + AT24C02C,TH+SOIC8,1,1.15,1.15,[VERIFY_LIVE_URL: KF301-4P AT24C02C LCSC],CANH/L/A/B/GND; I2C 0x50
+PCB_PCBA_Misc,PCB,Mainframe 4L Matte Black ENIG <=100x100,JLC-4L-ENIG-BLK,100x100mm,5,7.20,36.00,[VERIFY_LIVE_URL: JLCPCB 4-layer ENIG matte black quote],Replace w/ live JLCPCB checkout quote (ENIG surcharge!)
+PCB_PCBA_Misc,PCB,Carts A & B 2L Matte Black ENIG <=55x45,JLC-2L-ENIG-BLK,55x45mm,2,5.00,10.00,[VERIFY_LIVE_URL: JLCPCB 2-layer ENIG matte black quote],2 designs x5 pcs min; live quote w/ ENIG
+PCB_PCBA_Misc,PCBA,JLCPCB Econ SMT Setup + Stencil,JLC-SMT-SETUP,Service,1,20.00,20.00,[VERIFY_LIVE_URL: JLCPCB PCBA economic SMT quote],Basic parts free; ext fees extra
+PCB_PCBA_Misc,Mech,M3x5.7 Inserts + M3x8/10 Screws,M3-BRASS-KIT,Hardware,1,3.50,3.50,[VERIFY_LIVE_URL: M3x5.7 brass heat-set insert kit],Keep >=15mm from RF antennas
+PCB_PCBA_Misc,Mech,2mm Smoked Acrylic Visor Sheet,PMMA-SMK-2MM,Sheet,1,2.50,2.50,[VERIFY_LIVE_URL: 2mm smoked acrylic sheet],Recess step 2.1mm
+PCB_PCBA_Misc,3DPrint,Ender 3 V3 KE PETG/PLA+ (0.32kg prorated),PETG-BLK-1KG,0.32kg,1,6.40,6.40,[VERIFY_LIVE_URL: 1kg black PETG filament],Prorated from ~$20/kg spool (Fabricate)
+PCB_PCBA_Misc,Shipping,JLCPCB + Parts Shipping (est.),SHIP-INTL-IN,Service,1,26.00,26.00,[VERIFY_LIVE_URL: JLCPCB DHL/FedEx shipping quote],Consolidate LCSC + JLCPCB via JLC SMT library

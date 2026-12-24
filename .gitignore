@@ -1,0 +1,10 @@
+.pio/
+__pycache__/
+*.pyc
+*-backups/
+*.kicad_prl
+*.lck
+fp-info-cache
+*.bak
+.DS_Store
+Thumbs.db
